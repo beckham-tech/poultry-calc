@@ -2,7 +2,10 @@
 <html lang="th">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1d6f42" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>ระบบคำนวณอุปกรณ์เลี้ยงไก่ (ไก่เนื้อ / ไก่พันธุ์ / ไก่ไข่) — Excel Formula Web</title>
   <style>
 :root {
@@ -50,6 +53,7 @@ html, body {
   display: flex;
   flex-direction: column;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 }
 
@@ -3040,16 +3044,481 @@ dialog.modal-sync {
   .cell-input-el { border: none !important; font-size: 10pt !important; }
 }
 
-/* Responsive tweaks */
+/* Responsive & Mobile Support */
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.48);
+  z-index: 45;
+  backdrop-filter: blur(1px);
+}
+
 @media (max-width: 1180px) {
   .brand-sub { display: none; }
   .tab-btn { padding: 0 9px; font-size: 12px; }
 }
 
 @media (max-width: 960px) {
-  .sidebar { position: fixed; top: 48px; bottom: 0; left: 0; z-index: 30; box-shadow: 4px 0 18px rgba(0,0,0,0.18); }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(86vw, 320px);
+    min-width: min(86vw, 320px);
+    z-index: 50;
+    box-shadow: 6px 0 24px rgba(0, 0, 0, 0.28);
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    transition: transform 0.2s ease, visibility 0.2s ease;
+    transform: translateX(0);
+  }
+  .sidebar.collapsed {
+    width: min(86vw, 320px);
+    min-width: min(86vw, 320px);
+    transform: translateX(-105%);
+    visibility: hidden;
+    pointer-events: none;
+    box-shadow: none;
+  }
+  .btn-sidebar-open {
+    background: var(--excel-green-light);
+    border-color: #86c7a4;
+    color: var(--excel-green-dark);
+    font-weight: 700;
+    padding: 5px 10px;
+  }
   .fx-note { display: none; }
   .titlebar-right .icon-btn { padding: 4px 7px; font-size: 11px; }
+}
+
+@media (max-width: 768px) {
+  .titlebar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: calc(6px + env(safe-area-inset-top, 0px)) 8px 0;
+    gap: 5px 6px;
+  }
+  .brand {
+    flex: 1 1 auto;
+    gap: 7px;
+  }
+  .brand-icon {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+  .brand-text h1 {
+    font-size: 13px;
+  }
+  .titlebar-right {
+    flex: 0 1 auto;
+    gap: 4px;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .titlebar-right::-webkit-scrollbar { display: none; }
+  .titlebar-right .icon-btn {
+    padding: 4px 7px;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+  .primary-tabs {
+    order: 3;
+    width: calc(100% + 16px);
+    margin: 0 -8px;
+    padding: 0 8px;
+    height: 36px;
+    gap: 2px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-btn {
+    margin-top: 3px;
+    height: 33px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  .tab-sep {
+    margin-top: 5px;
+    height: 18px;
+  }
+
+  .file-proto-banner {
+    padding: 7px 10px;
+    font-size: 11.5px;
+  }
+
+  /* Compact swipeable ribbon */
+  .ribbon {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    padding: 6px 8px;
+  }
+  .ribbon-group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 5px;
+    padding-bottom: 1px;
+  }
+  .ribbon-group::-webkit-scrollbar { display: none; }
+  .ribbon-group > * { flex-shrink: 0; }
+  .view-heading { font-size: 13px; margin-right: 4px; }
+
+  .sheet-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 8px 10px;
+  }
+  .sheet-banner h2 {
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .sheet-meta {
+    gap: 4px 6px;
+    font-size: 11.5px;
+  }
+  .sheet-note {
+    margin: 4px 8px;
+    font-size: 12px;
+  }
+
+  /* 3D Inspector mobile stack */
+  .visual3d-card {
+    margin: 6px 8px;
+  }
+  .v3d-head {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 7px 9px;
+  }
+  .v3d-head-left, .v3d-head-right {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .v3d-body {
+    padding: 8px;
+    gap: 8px;
+  }
+  .v3d-stage {
+    max-height: 220px;
+  }
+  .v3d-pin {
+    width: 26px;
+    height: 26px;
+    font-size: 11.5px;
+  }
+  .v3d-pin.active {
+    width: 30px;
+    height: 30px;
+  }
+  .v3d-zone-chips {
+    gap: 5px;
+  }
+  .v3d-chip {
+    font-size: 11.5px;
+    padding: 4px 8px 4px 5px;
+  }
+
+  /* Equipment toolbar & horizontally scrollable tables */
+  .formula-bar {
+    padding: 4px 8px;
+    gap: 5px;
+  }
+  .name-box {
+    min-width: 44px;
+    font-size: 11.5px;
+  }
+  .equip-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 7px 8px;
+  }
+  .equip-toolbar-right {
+    width: 100%;
+  }
+  .equip-toolbar-right .search-box {
+    width: 100% !important;
+    min-width: 0;
+    flex: 1 1 160px;
+  }
+  .equip-section-card {
+    margin: 6px 8px 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .equip-section-title {
+    padding: 7px 10px;
+    font-size: 13px;
+    position: sticky;
+    left: 0;
+  }
+  .equip-table th,
+  .equip-table td {
+    padding: 7px 7px;
+  }
+  .equip-table thead th {
+    font-size: 12px;
+  }
+  .equip-table td.eq-seq {
+    width: 38px;
+    font-size: 11.5px;
+  }
+  .equip-table td.eq-code {
+    min-width: 112px;
+    font-size: 12.5px;
+  }
+  .equip-table td.eq-name {
+    min-width: 160px;
+    font-size: 13px;
+  }
+  .equip-table td.eq-qty {
+    min-width: 72px;
+    font-size: 14px;
+  }
+  .equip-table td.eq-unit {
+    width: 56px;
+    font-size: 12px;
+  }
+  .equip-table td.eq-note {
+    min-width: 140px;
+    font-size: 11.5px;
+  }
+
+  /* Bottom sheet tabs + safe area */
+  .sheet-tabs-bar {
+    padding: 0 6px calc(env(safe-area-inset-bottom, 0px));
+    min-height: 36px;
+  }
+  .sheet-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .sheet-tabs::-webkit-scrollbar { display: none; }
+
+  /* BOQ & Lookup views */
+  .boq-content, .lookup-content {
+    padding: 8px;
+  }
+  .boq-table-wrap, .lookup-table-wrap, .history-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sizing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .sizing-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .lookup-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .search-box.search-lg {
+    width: 100%;
+  }
+  .subtabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .subtabs::-webkit-scrollbar { display: none; }
+  .subtabs .subtab { flex-shrink: 0; }
+
+  /* Modals */
+  .v3d-hx-grid, .v3d-legend-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Hide verbose status bar text on phones so sheet tabs breathe */
+  .status-info { display: none; }
+
+  /* Compact titlebar actions on phones: keep icons crisp and scrollable */
+  #btnSaveProj { display: none; }
+
+  /* 2-column basic inputs on phones */
+  .quick-inputs {
+    margin: 6px 8px 4px;
+    padding: 8px 9px;
+  }
+  .quick-inputs-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .quick-inputs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .q-field {
+    padding: 6px 7px;
+    gap: 4px;
+  }
+  .q-field-lbl {
+    font-size: 12px;
+  }
+  .q-field-row {
+    gap: 4px;
+  }
+  .q-field input {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    height: 36px;
+    padding: 4px 6px;
+  }
+  .q-unit {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .quick-opts-row {
+    gap: 6px;
+  }
+  .q-opt-chip {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .opt-pills {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .opt-pill {
+    font-size: 11.5px;
+    padding: 5px 8px;
+  }
+
+  /* Prevent iOS Safari auto-zoom on input focus (requires >= 16px) */
+  .q-field input,
+  .cell-input-el,
+  .edit-text-inp,
+  .search-box input,
+  .inline-search,
+  #sidebarCatSelect,
+  .sizing-grid input,
+  .history-select,
+  .sys-input-row input {
+    font-size: 16px !important;
+  }
+
+  /* Strict narrow-phone containment (360px-430px) */
+  .app-shell,
+  .workspace-wrap,
+  .main-pane,
+  .view-panel,
+  .calc-scroll-area,
+  .grid-scroll,
+  .quick-inputs,
+  .q-field,
+  .q-field-row,
+  .visual3d-card,
+  .v3d-body,
+  .v3d-info-col {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .opt-pill {
+    white-space: normal;
+    text-align: left;
+  }
+  .q-field {
+    overflow: hidden;
+  }
+  .q-field-lbl {
+    word-break: break-word;
+  }
+  .q-field-row {
+    flex-wrap: nowrap;
+  }
+  .q-field input {
+    width: 0;
+    flex: 1 1 0;
+  }
+
+  /* Comfortable full-width mobile modals */
+  dialog.modal {
+    min-width: 0 !important;
+    width: 96vw !important;
+    max-width: 96vw !important;
+    max-height: 92dvh;
+    margin: auto;
+    border-radius: 10px;
+  }
+  .modal-head {
+    padding: 10px 12px;
+  }
+  .modal-head h3 {
+    font-size: 14.5px;
+  }
+  .modal-body {
+    padding: 11px 12px;
+    max-height: calc(92dvh - 58px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .edit-form-row2 {
+    grid-template-columns: 1fr !important;
+    gap: 8px;
+  }
+  .sync-actions-bar {
+    grid-template-columns: 1fr;
+  }
+  .modal-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .modal-actions-left,
+  .modal-actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+  .modal-actions-right .rbtn,
+  .modal-actions-left .rbtn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 8px 10px;
+  }
+  .sys-input-hdr,
+  .sys-input-row {
+    grid-template-columns: 36px 1fr 62px 58px 26px;
+    gap: 4px;
+  }
+  .formula-inp-row {
+    flex-wrap: wrap;
+  }
+  .formula-inp-row input {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+  .scope-row {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .toast {
+    left: 12px;
+    right: 12px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    text-align: center;
+  }
 }
 
 </style>
@@ -3097,6 +3566,7 @@ dialog.modal-sync {
 
     <!-- Main Body -->
     <div class="workspace-wrap">
+      <div class="sidebar-backdrop no-print" id="sidebarBackdrop" hidden></div>
       <!-- Collapsible Left Sidebar -->
       <aside class="sidebar no-print" id="sidebar">
         <div class="sidebar-head">
@@ -6358,6 +6828,16 @@ window.POULTRY_VISUALS_DATA = {"version":"1.0.0","images":{"01_house_broiler":"d
   let localServerInfo = null;
   let newSysModalCtx = null;
   let newSysImageDataUrl = null;
+  let lastViewportWidth = window.innerWidth;
+
+  function setSidebarOpen(isOpen) {
+    const sb = $('sidebar');
+    const openBtn = $('btnOpenSidebar');
+    const bd = $('sidebarBackdrop');
+    if (sb) sb.classList.toggle('collapsed', !isOpen);
+    if (openBtn) openBtn.hidden = Boolean(isOpen);
+    if (bd) bd.hidden = !(isOpen && window.innerWidth <= 960);
+  }
 
   // Helpers
   const $ = (id) => document.getElementById(id);
@@ -6643,6 +7123,8 @@ window.POULTRY_VISUALS_DATA = {"version":"1.0.0","images":{"01_house_broiler":"d
     clone.querySelectorAll('dialog[open]').forEach((d) => d.removeAttribute('open'));
     const sb = clone.querySelector('#sidebar');
     if (sb) sb.classList.remove('collapsed');
+    const bd = clone.querySelector('#sidebarBackdrop');
+    if (bd) bd.setAttribute('hidden', '');
 
     const editsScript = clone.querySelector('#kspUserEditsData');
     if (editsScript) {
@@ -7528,8 +8010,7 @@ window.POULTRY_VISUALS_DATA = {"version":"1.0.0","images":{"01_house_broiler":"d
           switchPrimaryTab('all');
         }
         if (window.innerWidth <= 960) {
-          $('sidebar').classList.add('collapsed');
-          $('btnOpenSidebar').hidden = false;
+          setSidebarOpen(false);
         }
       });
     });
@@ -10590,20 +11071,28 @@ window.POULTRY_VISUALS_DATA = {"version":"1.0.0","images":{"01_house_broiler":"d
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth <= 960) {
-        $('sidebar').classList.add('collapsed');
-        $('btnOpenSidebar').hidden = false;
+      const w = window.innerWidth;
+      // Only auto-collapse when crossing from desktop -> mobile (prevents mobile keyboard resize from closing the drawer)
+      if (lastViewportWidth > 960 && w <= 960) {
+        setSidebarOpen(false);
+      } else if (lastViewportWidth <= 960 && w > 960) {
+        const bd = $('sidebarBackdrop');
+        if (bd) bd.hidden = true;
       }
+      lastViewportWidth = w;
     });
 
     $('btnToggleSidebar').addEventListener('click', () => {
-      $('sidebar').classList.add('collapsed');
-      $('btnOpenSidebar').hidden = false;
+      setSidebarOpen(false);
     });
     $('btnOpenSidebar').addEventListener('click', () => {
-      $('sidebar').classList.remove('collapsed');
-      $('btnOpenSidebar').hidden = true;
+      setSidebarOpen(true);
     });
+    if ($('sidebarBackdrop')) {
+      $('sidebarBackdrop').addEventListener('click', () => {
+        setSidebarOpen(false);
+      });
+    }
 
     // Excluded files modal
     $('btnShowExcluded').addEventListener('click', () => {
@@ -11510,8 +11999,7 @@ window.POULTRY_VISUALS_DATA = {"version":"1.0.0","images":{"01_house_broiler":"d
     }
     probeLocalServer();
     if (window.innerWidth <= 960) {
-      $('sidebar').classList.add('collapsed');
-      $('btnOpenSidebar').hidden = false;
+      setSidebarOpen(false);
     }
     if (DATA.workbooks && DATA.workbooks.length) {
       openWorkbook(DATA.workbooks[0].id);
